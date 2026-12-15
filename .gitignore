@@ -1,0 +1,28 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.VC.db
+*.VC.opendb
+
+# Local builds and dependencies
+/bin/
+/obj/
+/x64/
+/Debug/
+/Release/
+/SFML-*/
+*.dll
+*.exe
+*.pdb
+*.obj
+*.ilk
+
+# Optional ROM downloaded separately
+/roms/Pong.ch8
+
+# Local configuration
+.env
+.env.*
+Thumbs.db
+Desktop.ini
