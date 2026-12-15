@@ -1,13 +1,13 @@
 # Эмулятор CHIP-8
 
-Эмулятор классического CHIP-8 на C++17 для Windows. Ядро выполняет инструкции ROM, а SFML 3 отвечает за окно, клавиатуру и звук. В папке [`roms`](roms) — несколько игр, скачанных для проверки эмулятора.
+Эмулятор классического CHIP-8 на C++17 для Windows. Ядро выполняет инструкции ROM, а SFML 3 отвечает за окно, клавиатуру и звук. В папке [`roms`](roms) лежат игры **Dino Run** и **Br8kout**, скачанные для проверки эмулятора.
 
 | Pong | Dino Run | Br8kout |
 | :---: | :---: | :---: |
 | ![Две ракетки и мяч](docs/pong.png) | ![Динозавр в прыжке](docs/dino.png) | ![Платформа, мяч и кирпичи](docs/br8kout.png) |
-| `1` / `Q` — левая ракетка ↑ / ↓<br>`4` / `R` — правая ракетка ↑ / ↓ | `W` — прыжок | `A` / `D` — влево / вправо |
+| Левая ракетка ↑ `1` ↓ `Q`<br>Правая ракетка ↑ `4` ↓ `R` | Прыжок `W` | Влево `A`<br>Вправо `D` |
 
-**Dino Run** и **Br8kout** уже лежат в папке `roms`. Чтобы сыграть в **Pong**, [скачайте ROM из коллекции kripod](https://raw.githubusercontent.com/kripod/chip8-roms/master/games/Pong%20%5BPaul%20Vervalin%2C%201990%5D.ch8) и сохраните его как `roms\Pong.ch8`.
+Чтобы сыграть в **Pong**, [скачайте ROM из коллекции kripod](https://raw.githubusercontent.com/kripod/chip8-roms/master/games/Pong%20%5BPaul%20Vervalin%2C%201990%5D.ch8) и сохраните его как `roms\Pong.ch8`.
 
 ## Сборка и запуск
 
@@ -21,13 +21,13 @@
 ```powershell
 .\bin\x64\Release\Chip8.exe roms\DinoRun.ch8
 .\bin\x64\Release\Chip8.exe roms\Br8kout.ch8
-.\bin\x64\Release\Chip8.exe test.ch8
+.\bin\x64\Release\Chip8.exe roms\test.ch8
 
 # После скачивания Pong
 .\bin\x64\Release\Chip8.exe roms\Pong.ch8
 ```
 
-При сборке DLL и примеры ROM копируются к исполняемому файлу. Для быстрой проверки запустите `test.ch8` — в центре экрана появится надпись **C0DE**.
+При сборке папка `roms` и библиотеки SFML копируются в каталог с `Chip8.exe`. Для быстрой проверки запустите [`roms\test.ch8`](roms/test.ch8). В центре экрана появится надпись **C0DE**.
 
 ## Клавиатура
 
@@ -52,9 +52,9 @@
 ## Источники
 
 - За основу проекта я взял статью Тобиаса Лангхоффа [Guide to making a CHIP-8 emulator](https://tobiasvl.github.io/blog/write-a-chip-8-emulator/).
-- [Pong](https://github.com/chip-8/chip-8-database/blob/master/database/programs.json#L673-L683) — Paul Vervalin, 1990.
-- Dino Run — Andrezinrc, Br8kout — SharpenedSpoon. Обе игры взяты из [CHIP-8 Archive](https://github.com/JohnEarnest/chip8Archive#licensing) и распространяются на условиях CC0.
+- [Pong](https://github.com/chip-8/chip-8-database/blob/master/database/programs.json#L673-L683) (Paul Vervalin, 1990). В репозиторий входит только [кадр игры](docs/pong.png).
+- [Dino Run](roms/DinoRun.ch8) (Andrezinrc) и [Br8kout](roms/Br8kout.ch8) (SharpenedSpoon) взяты из [CHIP-8 Archive](https://github.com/JohnEarnest/chip8Archive#licensing) и распространяются на условиях [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 
 ## Лицензия
 
-Код эмулятора распространяется по [GNU GPL версии 3](LICENSE) (`GPL-3.0-only`). Для стороннего кода и игр действуют [отдельные условия](THIRD_PARTY_NOTICES.md).
+Код эмулятора распространяется по [лицензии MIT](LICENSE).
