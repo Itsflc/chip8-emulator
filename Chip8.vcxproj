@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="DebugCompat|x64">
+      <Configuration>DebugCompat</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{ACB462E2-A41F-4F29-8173-E7D8B1C3479F}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <!-- VS 17.6 uses the release SFML binaries and matching CRT even when debugging. -->
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup Label="UserMacros">
+    <SfmlRoot Condition="'$(SfmlRoot)'=='' and Exists('$(ProjectDir)SFML-3.0.2\include\SFML\Graphics.hpp')">$(ProjectDir)SFML-3.0.2</SfmlRoot>
+    <SfmlRoot Condition="'$(SfmlRoot)'==''">C:\cpp-libraries\SFML-3.0.2</SfmlRoot>
+  </PropertyGroup>
+  <PropertyGroup>
+    <TargetName>Chip8</TargetName>
+    <OutDir>$(ProjectDir)bin\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(ProjectDir)obj\$(Platform)\$(Configuration)\</IntDir>
+    <LocalDebuggerWorkingDirectory>$(ProjectDir)</LocalDebuggerWorkingDirectory>
+    <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <ConformanceMode>true</ConformanceMode>
+      <WarningLevel>Level4</WarningLevel>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>$(SfmlRoot)\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <Optimization Condition="'$(Configuration)'!='Release'">Disabled</Optimization>
+      <Optimization Condition="'$(Configuration)'=='Release'">MaxSpeed</Optimization>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation Condition="'$(Configuration)'!='Release'">true</GenerateDebugInformation>
+      <GenerateDebugInformation Condition="'$(Configuration)'=='Release'">false</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>$(SfmlRoot)\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>sfml-graphics.lib;sfml-window.lib;sfml-audio.lib;sfml-system.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="Chip8.h" />
+    <ClInclude Include="Platform.h" />
+    <ClCompile Include="Chip8.cpp" />
+    <ClCompile Include="Platform.cpp" />
+    <ClCompile Include="main.cpp" />
+    <None Include="README.md" />
+    <None Include="LICENSE" />
+    <None Include="roms\*.ch8" />
+    <SfmlDll Include="$(SfmlRoot)\bin\sfml-graphics-3.dll" />
+    <SfmlDll Include="$(SfmlRoot)\bin\sfml-window-3.dll" />
+    <SfmlDll Include="$(SfmlRoot)\bin\sfml-audio-3.dll" />
+    <SfmlDll Include="$(SfmlRoot)\bin\sfml-system-3.dll" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Target Name="CheckSfml" BeforeTargets="PrepareForBuild">
+    <Error Condition="!Exists('$(SfmlRoot)\include\SFML\Graphics.hpp')" Text="Place SFML-3.0.2 next to Chip8.sln or set SfmlRoot to the SFML directory. Current path: $(SfmlRoot)" />
+  </Target>
+  <Target Name="CopySfmlRuntime" AfterTargets="Build">
+    <Copy SourceFiles="@(SfmlDll)" DestinationFolder="$(TargetDir)" SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="CopyRoms" AfterTargets="Build">
+    <ItemGroup>
+      <GameRom Include="$(ProjectDir)roms\*.ch8" />
+    </ItemGroup>
+    <Copy SourceFiles="@(GameRom)" DestinationFolder="$(TargetDir)roms\" SkipUnchangedFiles="true" />
+  </Target>
+</Project>
